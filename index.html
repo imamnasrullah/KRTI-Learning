@@ -1,30 +1,58 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07152f">
-<title>KRTI Learning | Drone Simulation</title>
-<style>
-:root{--bg:#07152f;--panel:#0d2042;--line:#244269;--mint:#59e6b5;--text:#eef6ff;--muted:#a9bad2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui, sans-serif}
-.wrap{width:min(1100px,92%);margin:auto}header{position:sticky;top:0;background:#07152fee;border-bottom:1px solid var(--line);z-index:5}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:1.15rem}.brand span{color:var(--mint)}nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--mint)}
-.hero{padding:85px 0;background:radial-gradient(ellipse at 80% 20%,#16456a88,transparent 45%),linear-gradient(130deg,#07152f,#0b2346)}
-.kicker{color:var(--mint);font-weight:800;letter-spacing:1.3px;text-transform:uppercase;font-size:.8rem}h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.08;max-width:800px;margin:15px 0}h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:8px 0}p,li{color:var(--muted)}.hero p{max-width:680px;font-size:1.1rem}
-.btn{display:inline-block;background:var(--mint);color:#06233a;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;margin:10px 8px 0 0}.btn.outline{background:transparent;color:var(--text);border:1px solid var(--line)}
-section{padding:65px 0}.alt{background:#091b37}.intro{max-width:700px;margin-bottom:28px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{padding:23px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel),#0a1b37)}.tag{color:var(--mint);font-size:.78rem;font-weight:800;letter-spacing:.8px}.card h3{margin:8px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.step b{color:var(--mint);font-size:1.2rem}.callout{background:#0b2b3a;border:1px solid #367d78;padding:20px;border-radius:14px;margin-top:20px}.callout strong{color:var(--mint)}details{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:12px;margin:10px 0}summary{font-weight:750;cursor:pointer}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}
-@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}nav{gap:10px;font-size:.85rem}.hero{padding:60px 0}section{padding:48px 0}}
-</style></head>
-<body>
-<header><div class="wrap nav"><a class="brand" href="#home" style="text-decoration:none;color:var(--text)">KRTI <span>✦</span> LEARNING</a><nav><a href="#materi">Materi</a><a href="#simulasi">Simulasi</a><a href="#praktikum">Praktikum</a><a href="#evaluasi">Evaluasi</a></nav></div></header>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f"><title>AeroLab Learning | Platform Belajar Navigasi Drone</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="brand" href="#dashboard">AERO<span>LAB</span> LEARNING</a>
+<nav><a href="#dashboard">Dashboard</a><a href="#materi">Materi</a><a href="#ar">Mode AR</a><a href="#simulasi">Simulasi</a><a href="#praktikum">Praktikum</a><a href="#evaluasi">Evaluasi</a></nav>
+<span class="pill" data-mirror="connectionStatus">● Menghubungkan...</span><button class="menu-btn" aria-label="Menu">☰</button></div><div id="bar"></div></header>
 <main>
-<section class="hero" id="home"><div class="wrap"><div class="kicker">Media Pembelajaran Drone KRTI 2026</div><h1>Belajar Navigasi Drone melalui <span style="color:var(--mint)">Simulasi Nyata.</span></h1><p>Pelajari pengendalian drone pada lintasan gate KRTI: dimulai dari mode manual pada Gate 1–2, kemudian navigasi otomatis berbasis marker ArUco pada Gate 3–5.</p><a class="btn" href="#materi">Mulai Belajar →</a><a class="btn outline" href="#simulasi">Lihat Simulasi</a></div></section>
-<section id="materi"><div class="wrap"><div class="intro"><div class="kicker">Peta Pembelajaran</div><h2>Materi Pembelajaran</h2><p>Dua materi mengikuti alur pengembangan simulasi drone KRTI.</p></div><div class="grid">
-<article class="card"><div class="tag">MATERI 01 · GATE 1–2</div><h3>Dasar Pengendalian Manual Drone</h3><p>Memahami kendali dasar drone dan latihan melewati Gate 1 dan Gate 2 secara manual.</p><ul><li>Komponen dan prinsip kerja quadcopter.</li><li>Mode penerbangan dan kendali dasar.</li><li>ARM, takeoff, hover, arah, dan pendaratan.</li><li>Latihan lintasan manual di Gazebo.</li></ul></article>
-<article class="card"><div class="tag">MATERI 02 · GATE 3–5</div><h3>Navigasi Otomatis Berbasis ArUco</h3><p>Mengenal marker ArUco sebagai referensi visual untuk membantu drone mengenali gate.</p><ul><li>Pengertian dan fungsi marker ArUco.</li><li>Deteksi marker melalui kamera.</li><li>Alur navigasi otomatis Gate 3–5.</li><li>Validasi deteksi dan penanganan kegagalan.</li></ul></article></div></div></section>
-<section class="alt" id="materi1"><div class="wrap"><div class="kicker">Materi 01</div><h2>Pengendalian Manual · Gate 1–2</h2><p>Fokus pembelajaran adalah memahami kendali dasar dan menjaga kestabilan drone sebelum melewati gate.</p><div class="steps"><div class="step"><b>01</b><h3>Persiapan</h3><p>Periksa model drone, koneksi SITL–Gazebo, sensor simulasi, mode penerbangan, dan area lintasan.</p></div><div class="step"><b>02</b><h3>Kendali dasar</h3><p>Pelajari ARM, takeoff, hover, gerak maju/mundur, kiri/kanan, yaw, serta perubahan ketinggian secara bertahap.</p></div><div class="step"><b>03</b><h3>Lintasan gate</h3><p>Latih pendekatan dan lintasan melewati Gate 1–2. Amati posisi, ketinggian, heading, dan kestabilan.</p></div></div><div class="callout"><strong>Catatan keselamatan simulasi:</strong> verifikasi posisi, arah gate, dan koordinat sebelum menjalankan perintah gerak otomatis.</div></div></section>
-<section id="materi2"><div class="wrap"><div class="kicker">Materi 02</div><h2>Navigasi Otomatis ArUco · Gate 3–5</h2><p>Marker visual menjadi referensi bagi sistem untuk mengenali target dan membantu proses navigasi.</p><div class="grid"><div class="card"><h3>1. Pengenalan marker</h3><p>ArUco merupakan pola visual terkode yang dapat dideteksi kamera dan memiliki identitas marker.</p></div><div class="card"><h3>2. Deteksi dan estimasi</h3><p>Sistem memproses citra untuk menemukan marker dan, sesuai konfigurasi kamera, memperkirakan posisi relatifnya.</p></div><div class="card"><h3>3. Logika navigasi</h3><p>Program menentukan tindakan berdasarkan marker yang terdeteksi, posisi relatif, dan tahapan Gate 3–5.</p></div><div class="card"><h3>4. Validasi</h3><p>Uji beberapa jarak dan sudut. Periksa marker hilang, deteksi keliru, respons kendali, dan prosedur abort.</p></div></div><div class="callout"><strong>Catatan:</strong> ID marker, parameter kamera, algoritma, dan urutan gerak harus disesuaikan dengan implementasi aktual proyek KRTI.</div></div></section>
-<section class="alt" id="simulasi"><div class="wrap"><div class="kicker">Lingkungan Praktik</div><h2>Simulasi dengan Gazebo</h2><p>Gazebo dijalankan pada komputer yang memiliki lingkungan ArduPilot SITL dan model dunia KRTI. Website ini menjadi panduan belajar, bukan pengganti aplikasi Gazebo.</p><div class="grid"><div class="card"><h3>Perangkat simulasi</h3><ul><li>Ubuntu dan Gazebo Harmonic.</li><li>ArduPilot SITL / ArduCopter.</li><li>Model drone dan world KRTI 2026.</li><li>Program Python untuk navigasi.</li></ul></div><div class="card"><h3>Alur pengujian</h3><ol><li>Jalankan world KRTI di Gazebo.</li><li>Jalankan ArduPilot SITL.</li><li>Pastikan koneksi MAVLink normal.</li><li>Uji pengendalian manual terlebih dahulu.</li><li>Uji ArUco setelah deteksi dan koordinat tervalidasi.</li></ol></div></div>
+<section class="view hero" id="dashboard"><div class="wrap"><div class="kicker">Platform Pembelajaran Navigasi Drone</div>
+<h1>Belajar Navigasi Drone melalui <em>Simulasi Nyata.</em></h1>
+<p>AeroLab Learning memadukan teori, visualisasi Augmented Reality, simulasi Gazebo dengan telemetry langsung, praktikum terstruktur, dan evaluasi. Dengan alur ini Anda tidak hanya membaca konsep, tetapi juga melihat, mencoba, dan menganalisis bagaimana sebuah drone dikendalikan dan melewati lintasan gate.</p>
+<a class="btn" href="#materi">Mulai Belajar →</a><a class="btn outline" href="#simulasi">Buka Simulasi</a>
+<div class="grid g4" style="margin-top:36px"><div class="card stat"><b id="pAll">0%</b><span>Progres keseluruhan</span><div class="prog"><i id="pAllBar"></i></div></div><div class="card stat"><b id="pMat">0/2</b><span>Materi selesai</span></div><div class="card stat"><b id="pPrak">0/9</b><span>Langkah praktikum</span></div><div class="card stat"><b id="pQuiz">–</b><span>Nilai terbaik evaluasi</span></div></div>
+<div class="callout"><h3>Status Drone Langsung</h3><p>Ringkasan dari halaman Simulasi, diperbarui otomatis saat backend aktif.</p><div class="grid g4"><div class="step"><b>MODE</b><h3 data-mirror="droneMode">-</h3></div><div class="step"><b>STATUS ARM</b><h3 data-mirror="droneArm">-</h3></div><div class="step"><b>KETINGGIAN</b><h3 data-mirror="droneAltitude">0 m</h3></div><div class="step"><b>BATERAI</b><h3 data-mirror="droneBattery">0%</h3></div></div></div>
+<h2 style="margin-top:44px">Jalur Pembelajaran Gate 1–5</h2><p>Dari kendali manual menuju navigasi otomatis berbasis visual.</p>
+<div class="path"><div><h3>Gate 1</h3><p>Manual · ARM, takeoff, hover.</p></div><div><h3>Gate 2</h3><p>Manual · kontrol arah dan ketinggian.</p></div><div class="auto"><h3>Gate 3</h3><p>ArUco · deteksi dan pendekatan.</p></div><div class="auto"><h3>Gate 4</h3><p>ArUco · koreksi posisi relatif.</p></div><div class="auto"><h3>Gate 5</h3><p>ArUco · validasi akhir.</p></div></div>
+<div class="grid" style="margin-top:30px"><div class="card"><h3>Tentang Platform</h3><p>Platform ini dirancang sebagai pendamping belajar navigasi drone pada lintasan gate. Pembelajaran dibagi menjadi dua tahap besar: kendali manual pada Gate 1–2 untuk membangun rasa terhadap gerak drone, lalu navigasi otomatis berbasis marker ArUco pada Gate 3–5 untuk memahami bagaimana kamera dan program mengambil keputusan.</p><p>Setiap halaman memiliki peran berbeda: Materi menjelaskan konsep, Mode AR memvisualisasikan bentuk drone dan gate secara tiga dimensi, Simulasi menampilkan data nyata dari Gazebo dan ArduPilot, Praktikum memandu langkah kerja, dan Evaluasi mengukur pemahaman.</p></div>
+<div class="card"><h3>Tujuan Pembelajaran</h3><ul><li>Menjelaskan komponen quadcopter dan fungsi tiap bagiannya.</li><li>Menerapkan prosedur ARM, takeoff, hover, dan pendaratan secara aman.</li><li>Menjelaskan cara kerja marker ArUco dan alur navigasi otomatis.</li><li>Menganalisis data telemetry, kamera, dan LiDAR untuk menilai kondisi drone.</li><li>Mengevaluasi hasil pengujian dan merumuskan perbaikan.</li></ul></div></div>
+<div class="grid g4" style="margin-top:18px"><a class="card" href="#materi"><div class="tag">Teori</div><h3>Materi</h3><p>Konsep drone, mode penerbangan, dan ArUco.</p></a><a class="card" href="#praktikum"><div class="tag">Praktik</div><h3>Praktikum</h3><p>Checklist langkah, catatan, dan troubleshooting.</p></a><a class="card" href="#evaluasi"><div class="tag">Uji</div><h3>Evaluasi</h3><p>Kuis interaktif dengan umpan balik.</p></a><a class="card" href="#ar"><div class="tag">Visual</div><h3>Mode AR</h3><p>Lihat drone dan gate secara 3D melalui kamera perangkat.</p></a></div></div></section>
+
+<section class="view" id="materi"><div class="wrap"><div class="intro"><div class="kicker">Peta Pembelajaran</div><h2>Materi Pembelajaran</h2><p>Dua materi mengikuti alur pengembangan simulasi drone. Baca berurutan, lalu tandai selesai.</p></div>
+<div class="tabs"><button class="tab active" data-tab="m1">Materi 01 · Manual</button><button class="tab" data-tab="m2">Materi 02 · ArUco</button></div>
+<div class="panel active" id="m1"><div class="tag">Gate 1–2 · ± 45 menit</div><h2>Dasar Pengendalian Manual Drone</h2>
+<div class="callout"><strong>Tujuan:</strong> menjelaskan komponen quadcopter, memilih mode penerbangan, dan menerbangkan drone melewati Gate 1–2 dengan stabil.</div>
+<div class="grid" style="margin-top:20px"><div class="card"><h3>Komponen &amp; prinsip kerja</h3><p>Quadcopter memiliki empat motor. Perubahan kecepatan relatif tiap motor menghasilkan roll, pitch, yaw, dan thrust. Flight controller (ArduPilot) menstabilkan sikap menggunakan IMU.</p></div><div class="card"><h3>Urutan dasar</h3><ol><li>Periksa koneksi dan sensor.</li><li>ARM.</li><li>Takeoff ke ketinggian aman.</li><li>Hover dan stabilkan.</li><li>Gerak bertahap, lalu mendarat.</li></ol></div></div>
+<div class="grid" style="margin-top:20px"><div class="card"><h3>Mengapa belajar manual lebih dulu?</h3><p>Navigasi otomatis hanya mengulang keputusan yang sebelumnya dipahami manusia. Dengan menerbangkan drone secara manual, Anda merasakan bagaimana drone bereaksi terhadap setiap perintah, berapa lama drone berhenti setelah bergerak, dan bagaimana ketinggian berubah. Pengalaman ini menjadi dasar untuk menilai apakah perilaku program otomatis sudah wajar atau perlu diperbaiki.</p></div>
+<div class="card"><h3>Empat sumbu kendali</h3><p><b>Roll</b> memiringkan drone ke kiri atau kanan sehingga drone bergeser menyamping. <b>Pitch</b> memiringkan hidung drone ke depan atau belakang sehingga drone maju atau mundur. <b>Yaw</b> memutar arah hadap tanpa berpindah posisi. <b>Throttle</b> mengatur daya total motor untuk naik atau turun. Keempatnya dihasilkan dari perbedaan putaran motor, di mana dua motor berputar searah jarum jam dan dua lainnya berlawanan agar torsi saling meniadakan.</p></div>
+<div class="card"><h3>Prosedur sebelum terbang</h3><ol><li>Pastikan Gazebo, SITL, dan backend aktif.</li><li>Periksa status koneksi dan baterai pada halaman Simulasi.</li><li>Pilih mode penerbangan yang sesuai dengan latihan.</li><li>Pastikan area di sekitar drone bebas hambatan.</li><li>Lakukan ARM, lalu naik perlahan ke ketinggian aman.</li></ol></div>
+<div class="card"><h3>Kesalahan yang sering terjadi</h3><ul><li>Memberi perintah terlalu besar sehingga drone berosilasi.</li><li>Mendekati gate dengan kecepatan tinggi dan heading belum sejajar.</li><li>Tidak memantau ketinggian saat bergerak maju.</li><li>Menyentuh perintah baru sebelum drone stabil.</li></ul></div></div>
+<h3 style="margin-top:26px">Mode penerbangan yang perlu dikenal</h3><p>Setiap mode menentukan seberapa besar bantuan flight controller terhadap pilot. Semakin banyak bantuan, semakin mudah drone dikendalikan, tetapi semakin sedikit kebebasan pilot. Pilih mode sesuai tujuan latihan.</p>
+<table><tr><th>Mode</th><th>Fungsi</th><th>Penggunaan</th></tr><tr><td>STABILIZE</td><td>Pilot mengatur sikap, throttle manual</td><td>Latihan dasar</td></tr><tr><td>ALT_HOLD</td><td>Menahan ketinggian</td><td>Manuver lebih mudah</td></tr><tr><td>LOITER</td><td>Menahan posisi</td><td>Hover presisi</td></tr><tr><td>GUIDED</td><td>Menerima target dari program</td><td>Navigasi otomatis</td></tr><tr><td>LAND / RTL</td><td>Mendarat / kembali ke titik awal</td><td>Penghentian aman</td></tr></table>
+<div class="callout warn"><strong>Keselamatan simulasi:</strong> verifikasi posisi, arah gate, dan koordinat sebelum menjalankan perintah gerak otomatis.</div>
+<details><summary>Tips menjaga kestabilan di gate</summary><p>Mendekatlah dengan kecepatan rendah, sejajarkan heading sebelum masuk gate, dan hindari koreksi mendadak.</p></details>
+<button class="btn done-btn" data-k="m1">Tandai selesai</button><a class="btn outline" href="#praktikum">Ke Praktikum</a></div>
+<div class="panel" id="m2"><div class="tag">Gate 3–5 · ± 60 menit</div><h2>Navigasi Otomatis Berbasis ArUco</h2>
+<div class="callout"><strong>Tujuan:</strong> memahami marker ArUco, alur deteksi kamera, dan logika navigasi serta penanganan kegagalan.</div>
+<div class="grid" style="margin-top:20px"><div class="card"><h3>1. Pengenalan marker</h3><p>ArUco adalah pola visual terkode yang dapat dideteksi kamera dan memiliki ID unik.</p></div><div class="card"><h3>2. Deteksi &amp; estimasi</h3><p>Citra diproses untuk menemukan marker; sesuai kalibrasi kamera, posisi relatifnya dapat diperkirakan.</p></div><div class="card"><h3>3. Logika navigasi</h3><p>Program memilih tindakan berdasarkan ID marker, posisi relatif, dan tahap Gate 3–5.</p></div><div class="card"><h3>4. Validasi</h3><p>Uji beberapa jarak dan sudut; periksa marker hilang, deteksi keliru, dan prosedur abort.</p></div></div>
+<div class="grid" style="margin-top:20px"><div class="card"><h3>Cara marker dibaca</h3><p>Marker ArUco berbentuk kotak hitam putih dengan bingkai hitam tebal dan pola kotak kecil di dalamnya. Program terlebih dahulu mencari kontur berbentuk segi empat pada citra, meluruskan perspektifnya, lalu membaca pola kotak kecil sebagai deretan bit. Deretan bit itu dicocokkan dengan kamus (dictionary) marker untuk memperoleh ID.</p></div>
+<div class="card"><h3>Kamus dan ID marker</h3><p>Kamus menentukan ukuran pola dan jumlah marker yang tersedia, misalnya pola 4×4 dengan 50 marker. ID digunakan untuk membedakan gate: program dapat diatur agar ID tertentu berarti Gate 3, Gate 4, atau Gate 5. Karena itu kamus dan ID di program harus sama dengan marker yang dipasang pada simulasi.</p></div>
+<div class="card"><h3>Kalibrasi dan estimasi pose</h3><p>Agar posisi marker terhadap kamera dapat dihitung, program membutuhkan ukuran fisik marker dan parameter kamera (matriks kamera dan distorsi). Hasilnya berupa posisi dan orientasi relatif sehingga program dapat mengetahui seberapa jauh dan seberapa miring marker dari kamera depan drone.</p></div>
+<div class="card"><h3>Menangani kegagalan</h3><p>Marker dapat tidak terdeteksi karena terlalu jauh, terlalu miring, silau, atau terhalang. Rancang perilaku aman: berhenti dan hover, mencari ulang dengan gerakan kecil, lalu membatalkan misi jika marker tidak ditemukan dalam batas waktu. Jangan pernah melanjutkan gerak ke depan tanpa data valid.</p></div></div>
+<div class="callout"><strong>Alur:</strong> <span class="mono">Kamera → Deteksi marker → Estimasi posisi → Keputusan → Perintah GUIDED → Verifikasi</span></div>
+<div class="callout warn"><strong>Catatan:</strong> ID marker, parameter kamera, algoritma, dan urutan gerak harus disesuaikan dengan implementasi aktual proyek Anda.</div>
+<button class="btn done-btn" data-k="m2">Tandai selesai</button><a class="btn outline" href="#evaluasi">Ke Evaluasi</a></div></div></section>
+<section class="view" id="ar"><div class="wrap"><div class="intro"><div class="kicker">Augmented Reality</div><h2>Mode AR · Visualisasi Drone dan Gate</h2>
+<p>Augmented Reality (AR) menampilkan objek virtual di atas tampilan dunia nyata. Pada mode ini kamera perangkat Anda ditampilkan sebagai latar, lalu model 3D drone atau gate digambar di atasnya. Anda dapat memutar, memperbesar, dan membaca keterangan setiap bagian untuk memahami bentuk dan fungsinya sebelum menerbangkannya di simulasi.</p></div>
+<div class="grid ar2"><div><div class="arstage" id="arStage"><video id="arVideo" playsinline muted autoplay></video><canvas id="arCanvas"></canvas><div class="arhint" id="arHint">Mode tanpa kamera · seret untuk memutar</div></div>
+<div class="arbar"><button class="btn" id="arCam">Nyalakan Kamera</button><button class="btn outline" id="arShot">Ambil Gambar</button><button class="btn outline" id="arReset">Reset Tampilan</button></div></div>
+<div class="card"><h3>Kontrol</h3><label class="arl">Model<select id="arModel"><option value="drone">Drone quadcopter</option><option value="gate">Gate dengan marker ArUco</option><option value="course">Lintasan Gate 1–5</option></select></label>
+<label class="arl">Ukuran<input type="range" id="arScale" min="50" max="250" value="100"></label>
+<label class="chk"><input type="checkbox" id="arLabels" checked><span>Tampilkan label bagian</span></label><label class="chk"><input type="checkbox" id="arSpin" checked><span>Putar otomatis</span></label>
+<div class="callout" id="arInfo" style="margin-top:14px"></div></div></div>
+<div class="steps" style="margin-top:22px"><div class="step"><b>01</b><h3>Nyalakan kamera</h3><p>Izinkan akses kamera pada browser. Arahkan ke meja atau permukaan datar agar objek terlihat seolah berada di ruangan Anda. Jika kamera tidak tersedia, mode tanpa kamera tetap dapat digunakan.</p></div><div class="step"><b>02</b><h3>Jelajahi model</h3><p>Seret dengan mouse atau jari untuk memutar, gunakan penggeser atau roda mouse untuk mengubah ukuran, lalu pilih model lain untuk membandingkan drone, gate, dan lintasan.</p></div><div class="step"><b>03</b><h3>Hubungkan dengan simulasi</h3><p>Setelah memahami bagian drone dan posisi marker, buka halaman Simulasi dan cocokkan dengan data kamera, LiDAR, dan telemetry yang tampil.</p></div></div>
+<div class="callout warn"><strong>Catatan:</strong> Mode AR ini bersifat overlay interaktif; objek tidak otomatis menempel pada marker fisik. Kamera biasanya hanya dapat diakses melalui <span class="mono">localhost</span> atau HTTPS. Bila diblokir saat membuka file langsung, jalankan server lokal sederhana pada folder proyek.</div></div></section>
+<section class="alt view" id="simulasi"><div class="wrap"><div class="kicker">Lingkungan Praktik</div><h2>Simulasi dengan Gazebo</h2><p>Gazebo dijalankan pada komputer yang memiliki lingkungan ArduPilot SITL dan model dunia simulasi. Website ini menjadi panduan belajar, bukan pengganti aplikasi Gazebo.</p><div class="grid"><div class="card"><h3>Perangkat simulasi</h3><ul><li>Ubuntu dan Gazebo Harmonic.</li><li>ArduPilot SITL / ArduCopter.</li><li>Model drone dan world simulasi.</li><li>Program Python untuk navigasi.</li></ul></div><div class="card"><h3>Alur pengujian</h3><ol><li>Jalankan world simulasi di Gazebo.</li><li>Jalankan ArduPilot SITL.</li><li>Pastikan koneksi MAVLink normal.</li><li>Uji pengendalian manual terlebih dahulu.</li><li>Uji ArUco setelah deteksi dan koordinat tervalidasi.</li></ol></div></div>
 <div class="callout" id="droneDashboard">
   <h3>LIVE DRONE TELEMETRY</h3>
   <p id="connectionStatus">Menghubungkan ke ArduPilot...</p>
@@ -51,11 +79,70 @@ section{padding:65px 0}.alt{background:#091b37}.intro{max-width:700px;margin-bot
   </div>
   <p>● STREAMING KAMERA DEPAN</p>
 </div>
+
+<div class="callout" id="lidarPanel" style="margin-top:24px;">
+  <h3>LIVE LiDAR MONITORING</h3>
+  <p>Pemantauan sensor jarak Gazebo secara langsung.</p>
+
+  <div class="grid">
+    <div class="step">
+      <b>LiDAR DEPAN</b>
+      <h3 id="lidarDepanStatus">UNKNOWN</h3>
+      <p>Jarak: <strong id="lidarDepanDistance">-</strong></p>
+      <p>Sudut: <strong id="lidarDepanAngle">-</strong></p>
+      <p>Ray valid: <strong id="lidarDepanRays">-</strong></p>
+    </div>
+
+    <div class="step">
+      <b>LiDAR KIRI</b>
+      <h3 id="lidarKiriStatus">UNKNOWN</h3>
+      <p>Jarak: <strong id="lidarKiriDistance">-</strong></p>
+      <p>Sudut: <strong id="lidarKiriAngle">-</strong></p>
+      <p>Ray valid: <strong id="lidarKiriRays">-</strong></p>
+    </div>
+
+    <div class="step">
+      <b>LiDAR KANAN</b>
+      <h3 id="lidarKananStatus">UNKNOWN</h3>
+      <p>Jarak: <strong id="lidarKananDistance">-</strong></p>
+      <p>Sudut: <strong id="lidarKananAngle">-</strong></p>
+      <p>Ray valid: <strong id="lidarKananRays">-</strong></p>
+    </div>
+  </div>
+
+  <p id="lidarConnectionStatus">Menghubungkan ke sensor LiDAR...</p>
+
+  <div style="margin-top:24px;text-align:center;">
+    <h3>RADAR LiDAR 2D REAL-TIME</h3>
+    <p>Visualisasi pantulan objek berdasarkan data scan Gazebo.</p>
+    <canvas id="lidarRadar" width="640" height="640"
+      style="display:block;width:100%;max-width:640px;height:auto;margin:auto;background:#020817;border:1px solid #28466c;border-radius:16px;">
+    </canvas>
+    <p>Skala: 5 m · 10 m · 15 m · 20 m</p>
+    <p>● Depan &nbsp; ● Kiri &nbsp; ● Kanan</p>
+  </div>
+</div>
 </div></section>
-<section id="praktikum"><div class="wrap"><div class="kicker">Aktivitas Siswa</div><h2>Panduan Praktikum</h2><div class="steps"><div class="step"><b>01</b><h3>Observasi</h3><p>Amati model drone, gate, arah lintasan, dan perangkat simulasi. Catat fungsi komponen utama.</p></div><div class="step"><b>02</b><h3>Eksperimen</h3><p>Latihan kendali manual Gate 1–2, kemudian amati proses deteksi marker untuk Gate 3–5.</p></div><div class="step"><b>03</b><h3>Analisis</h3><p>Catat kesalahan lintasan, kestabilan, keberhasilan deteksi, dan hasil pengujian.</p></div></div></div></section>
-<section class="alt" id="evaluasi"><div class="wrap"><div class="kicker">Cek Pemahaman</div><h2>Evaluasi Singkat</h2><details><summary>1. Apa tujuan latihan manual pada Gate 1–2?</summary><p>Melatih kendali dasar, kestabilan, arah, ketinggian, dan kemampuan mengarahkan drone melewati gate.</p></details><details><summary>2. Apa fungsi marker ArUco pada Gate 3–5?</summary><p>Marker menjadi referensi visual yang dapat dideteksi kamera untuk membantu sistem mengenali target.</p></details><details><summary>3. Mengapa koordinat dan arah gate harus diverifikasi?</summary><p>Kesalahan koordinat atau orientasi dapat membuat drone bergerak ke arah yang tidak sesuai.</p></details><details><summary>4. Mengapa pengujian perlu dilakukan bertahap?</summary><p>Agar respons sistem dapat diamati dan masalah ditemukan lebih awal.</p></details></div></section>
-</main><footer><div class="wrap">© 2026 KRTI Learning · Media Pembelajaran Drone KRTI</div></footer>
-</body></html>
+
+<section class="view" id="praktikum"><div class="wrap"><div class="intro"><div class="kicker">Aktivitas Siswa</div><h2>Panduan Praktikum</h2><p>Ikuti tahapan <b>Observasi → Eksperimen → Analisis</b>. Centang langkah yang selesai; progres tersimpan di browser.</p></div>
+<div class="steps"><div class="step"><b>01</b><h3>Observasi</h3><p>Amati bentuk drone, posisi dan arah gate, serta perangkat simulasi. Gunakan Mode AR untuk mengenali bagian drone, lalu catat fungsi tiap komponen dan hubungannya dengan data pada halaman Simulasi.</p></div><div class="step"><b>02</b><h3>Eksperimen</h3><p>Terbangkan drone secara manual melewati Gate 1–2 sambil memantau mode, ketinggian, kecepatan, dan baterai. Setelah itu amati bagaimana marker Gate 3–5 terlihat pada kamera depan dan jawab apakah marker selalu terdeteksi.</p></div><div class="step"><b>03</b><h3>Analisis</h3><p>Bandingkan hasil dengan harapan: apakah drone stabil, seberapa besar penyimpangan dari tengah gate, dan apa penyebabnya. Tulis kesimpulan dan satu usulan perbaikan yang dapat diuji pada percobaan berikutnya.</p></div></div>
+<div class="grid" style="margin-top:22px"><div class="card"><h3>Checklist Praktikum</h3><label class="chk"><input type="checkbox" data-k="0"><span>Jalankan world simulasi di Gazebo dan pastikan model drone muncul.</span></label><label class="chk"><input type="checkbox" data-k="1"><span>Jalankan ArduPilot SITL dan tunggu hingga siap.</span></label><label class="chk"><input type="checkbox" data-k="2"><span>Jalankan backend FastAPI; status di navbar berubah menjadi terhubung.</span></label><label class="chk"><input type="checkbox" data-k="3"><span>Pastikan kamera depan dan LiDAR menampilkan data di halaman Simulasi.</span></label><label class="chk"><input type="checkbox" data-k="4"><span>ARM, takeoff, hover, lalu mendarat secara manual.</span></label><label class="chk"><input type="checkbox" data-k="5"><span>Lewati Gate 1 secara manual dan catat kestabilan.</span></label><label class="chk"><input type="checkbox" data-k="6"><span>Lewati Gate 2 secara manual dan catat deviasi lintasan.</span></label><label class="chk"><input type="checkbox" data-k="7"><span>Amati deteksi marker ArUco pada Gate 3–5 melalui kamera.</span></label><label class="chk"><input type="checkbox" data-k="8"><span>Isi lembar pengamatan dan simpulkan hasil pengujian.</span></label></div>
+<div class="card"><h3>Lembar Pengamatan</h3><p>Catat posisi, ketinggian, heading, kendala, dan hasil tiap gate.</p><textarea id="notes" placeholder="Contoh: Gate 1 berhasil, drone sedikit melenceng ke kiri..."></textarea><a class="btn sm" href="#simulasi">Buka Simulasi</a></div></div>
+<div class="card" style="margin-top:22px"><h3>Kriteria keberhasilan praktikum</h3><p>Praktikum dianggap berhasil jika Anda dapat menjalankan seluruh sistem hingga data telemetry, kamera, dan LiDAR tampil; menerbangkan drone secara manual melewati Gate 1–2 tanpa menyentuh gate; menjelaskan alasan pada setiap keputusan; dan menyusun catatan pengamatan yang memuat data, masalah, serta rencana perbaikan. Kecepatan bukan ukuran utama, ketepatan dan pemahaman lebih penting.</p></div><h3 style="margin-top:28px">Troubleshooting</h3>
+<details><summary>Status navbar "Backend tidak terhubung"</summary><p>Pastikan backend FastAPI berjalan di 127.0.0.1:8000 dan halaman dibuka di komputer yang sama.</p></details>
+<details><summary>Telemetry "Tidak terhubung"</summary><p>Backend menunggu heartbeat MAVLink di UDP 14550. Pastikan ArduPilot SITL berjalan dan meneruskan data ke port tersebut.</p></details>
+<details><summary>Kamera atau LiDAR kosong</summary><p>Periksa Gazebo aktif dan topic kamera/LiDAR dipublikasikan. LiDAR berstatus STALE jika data lebih dari 1 detik.</p></details></div></section>
+
+<section class="view alt" id="evaluasi"><div class="wrap"><div class="intro"><div class="kicker">Cek Pemahaman</div><h2>Evaluasi</h2><p>Kerjakan 8 soal pilihan ganda. Skor ≥ 70 dihitung sebagai lulus dan menambah progres Anda.</p></div>
+<div class="grid" style="margin-bottom:18px"><div class="card"><h3>Cara mengerjakan</h3><p>Setiap soal memiliki satu jawaban benar. Setelah memilih, Anda langsung mendapat penjelasan sehingga kuis ini juga berfungsi sebagai media belajar. Bacalah penjelasan, terutama untuk jawaban yang keliru.</p></div><div class="card"><h3>Menafsirkan skor</h3><p>Skor 70 atau lebih berarti pemahaman dasar sudah memadai. Di bawah itu, ulangi materi yang berkaitan dengan soal yang salah, coba Mode AR dan Simulasi, lalu kerjakan kuis kembali. Nilai terbaik Anda tersimpan di browser.</p></div></div><div class="card" id="quiz"></div>
+<h3 style="margin-top:30px">Tanya Jawab Konsep</h3>
+<details><summary>1. Apa tujuan latihan manual pada Gate 1–2?</summary><p>Melatih kendali dasar, kestabilan, arah, ketinggian, dan kemampuan mengarahkan drone melewati gate.</p></details>
+<details><summary>2. Apa fungsi marker ArUco pada Gate 3–5?</summary><p>Marker menjadi referensi visual yang dapat dideteksi kamera untuk membantu sistem mengenali target.</p></details>
+<details><summary>3. Mengapa koordinat dan arah gate harus diverifikasi?</summary><p>Kesalahan koordinat atau orientasi dapat membuat drone bergerak ke arah yang tidak sesuai.</p></details>
+<details><summary>4. Mengapa pengujian perlu dilakukan bertahap?</summary><p>Agar respons sistem dapat diamati dan masalah ditemukan lebih awal.</p></details></div></section>
+</main>
+<footer><div class="wrap">© 2026 AeroLab Learning · Platform Pembelajaran Navigasi Drone</div></footer>
+<button id="top" aria-label="Kembali ke atas">↑</button>
 <script>
 async function updateDroneTelemetry() {
   try {
@@ -87,4 +174,139 @@ async function updateDroneTelemetry() {
 
 updateDroneTelemetry();
 setInterval(updateDroneTelemetry, 1000);
+
+
+
+function drawLidarRadar(data) {
+  const canvas = document.getElementById("lidarRadar");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+  const cx = W / 2;
+  const cy = H / 2;
+  const radius = 270;
+  const maxRange = 20;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Lingkaran jarak
+  ctx.strokeStyle = "#29466b";
+  ctx.lineWidth = 1;
+  ctx.fillStyle = "#91a9c5";
+  ctx.font = "13px sans-serif";
+  ctx.textAlign = "left";
+
+  for (const meter of [5, 10, 15, 20]) {
+    const r = radius * meter / maxRange;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillText(meter + " m", cx + 5, cy - r + 15);
+  }
+
+  // Sumbu depan, belakang, kiri, kanan
+  ctx.strokeStyle = "#49617e";
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - radius);
+  ctx.lineTo(cx, cy + radius);
+  ctx.moveTo(cx - radius, cy);
+  ctx.lineTo(cx + radius, cy);
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.fillText("DEPAN", cx, cy - radius - 12);
+  ctx.fillText("BELAKANG", cx, cy + radius + 20);
+  ctx.fillText("KIRI", cx - radius - 25, cy);
+  ctx.fillText("KANAN", cx + radius + 25, cy);
+
+  // Posisi drone
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  const sensors = [
+    { key: "depan", offset: 0, color: "#08d9f5" },
+    { key: "kiri", offset: Math.PI / 2, color: "#59e6b5" },
+    { key: "kanan", offset: -Math.PI / 2, color: "#ffbf69" }
+  ];
+
+  for (const sensor of sensors) {
+    const d = data[sensor.key];
+    if (!d || !Array.isArray(d.ranges)) continue;
+
+    // Abaikan data sensor yang belum valid atau sudah kedaluwarsa
+    if (d.age_seconds === null || d.age_seconds > 1) continue;
+
+    ctx.fillStyle = sensor.color;
+
+    for (let i = 0; i < d.ranges.length; i++) {
+      const distance = d.ranges[i];
+
+      if (distance === null || !Number.isFinite(distance)) continue;
+
+      const angle =
+        d.angle_min + i * d.angle_step + sensor.offset;
+
+      const r = radius * distance / maxRange;
+
+      // Koordinat badan drone: depan 0°, kiri +90°
+      const x = cx - Math.sin(angle) * r;
+      const y = cy - Math.cos(angle) * r;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+async function updateLidarMonitoring() {
+  const sensors = [
+    { key: "depan", prefix: "lidarDepan" },
+    { key: "kiri", prefix: "lidarKiri" },
+    { key: "kanan", prefix: "lidarKanan" }
+  ];
+
+  try {
+    const response = await fetch("http://127.0.0.1:8000/api/lidar");
+    if (!response.ok) throw new Error("API LiDAR tidak merespons");
+
+    const data = await response.json();
+    drawLidarRadar(data);
+
+    for (const sensor of sensors) {
+      const d = data[sensor.key];
+      const id = sensor.prefix;
+
+      if (!d) continue;
+
+      document.getElementById(id + "Status").textContent = d.status;
+
+      document.getElementById(id + "Distance").textContent =
+        d.min_distance === null ? "-" : d.min_distance.toFixed(2) + " m";
+
+      document.getElementById(id + "Angle").textContent =
+        d.min_angle_deg === null ? "-" : d.min_angle_deg.toFixed(1) + "°";
+
+      document.getElementById(id + "Rays").textContent =
+        d.valid_count + " / " + d.total_count;
+    }
+
+    document.getElementById("lidarConnectionStatus").textContent =
+      "● DATA LiDAR BERHASIL DITERIMA";
+
+  } catch (error) {
+    document.getElementById("lidarConnectionStatus").textContent =
+      "● KONEKSI LiDAR TERPUTUS: " + error.message;
+  }
+}
+
+updateLidarMonitoring();
+setInterval(updateLidarMonitoring, 1000);
 </script>
+<script src="app.js"></script>
+</body></html>
