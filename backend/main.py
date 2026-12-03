@@ -9,6 +9,8 @@ from gz.msgs10.image_pb2 import Image
 import numpy as np
 import cv2
 import time
+import math
+from gz.msgs10.laserscan_pb2 import LaserScan
 
 app = FastAPI(title="KRTI Virtual Drone Laboratory")
 
@@ -35,7 +37,29 @@ telemetry = {
 }
 
 camera_lock = threading.Lock()
+
 latest_jpeg = None
+
+lidar_lock = threading.Lock()
+
+LIDAR_TOPICS = {
+    "depan": "/lidar/scan",
+    "kiri": "/iris/lidar_left/scan",
+    "kanan": "/iris/lidar_right/scan",
+}
+
+lidar_data = {
+    nama: {
+        "ranges": [],
+        "angle_min": 0.0,
+        "angle_step": 0.0,
+        "range_min": 0.1,
+        "range_max": 20.0,
+        "last_update": None,
+    }
+    for nama in LIDAR_TOPICS
+}
+
 
 
 def gazebo_camera_listener():
@@ -89,6 +113,102 @@ def video_stream():
             )
 
         time.sleep(0.05)
+
+
+
+def gazebo_lidar_listener():
+    node = Node()
+    subscriptions = []
+
+    def lidar_callback(msg, nama):
+        with lidar_lock:
+            lidar_data[nama] = {
+                "ranges": list(msg.ranges),
+                "angle_min": float(msg.angle_min),
+                "angle_step": float(msg.angle_step),
+                "range_min": float(msg.range_min),
+                "range_max": float(msg.range_max),
+                "last_update": time.monotonic(),
+            }
+
+    for nama, topic in LIDAR_TOPICS.items():
+        sub = node.subscribe(
+            LaserScan,
+            topic,
+            lambda msg, n=nama: lidar_callback(msg, n)
+        )
+        subscriptions.append(sub)
+        print(f"Gazebo LiDAR {nama} subscribe: {topic}")
+
+    while True:
+        time.sleep(1)
+
+
+def get_lidar_status():
+    sekarang = time.monotonic()
+    hasil = {}
+
+    with lidar_lock:
+        for nama, data in lidar_data.items():
+            ranges = data["ranges"]
+
+            valid = [
+                (i, float(r))
+                for i, r in enumerate(ranges)
+                if math.isfinite(float(r))
+                and data["range_min"] <= float(r) < data["range_max"]
+            ]
+
+            umur = (
+                None if data["last_update"] is None
+                else sekarang - data["last_update"]
+            )
+
+            if umur is None:
+                status = "UNKNOWN"
+            elif umur > 1.0:
+                status = "STALE"
+            elif not valid:
+                status = "UNKNOWN"
+            else:
+                jarak_min = min(r for _, r in valid)
+                status = (
+                    "OBSTACLE_DETECTED"
+                    if jarak_min < 2.0
+                    else "MONITORING"
+                )
+
+            if valid:
+                indeks, jarak = min(valid, key=lambda item: item[1])
+                sudut = math.degrees(
+                    data["angle_min"] + indeks * data["angle_step"]
+                )
+            else:
+                jarak = None
+                sudut = None
+
+            scan_ranges = [
+                float(r) if (
+                    math.isfinite(float(r))
+                    and data["range_min"] <= float(r) < data["range_max"]
+                ) else None
+                for r in ranges
+            ]
+
+            hasil[nama] = {
+                "status": status,
+                "valid_count": len(valid),
+                "total_count": len(ranges),
+                "min_distance": jarak,
+                "min_angle_deg": sudut,
+                "age_seconds": umur,
+                "ranges": scan_ranges,
+                "angle_min": data["angle_min"],
+                "angle_step": data["angle_step"],
+                "range_max": data["range_max"],
+            }
+
+    return hasil
 
 
 def mavlink_listener():
@@ -153,6 +273,12 @@ async def startup():
     )
     camera_thread.start()
 
+    lidar_thread = threading.Thread(
+        target=gazebo_lidar_listener,
+        daemon=True
+    )
+    lidar_thread.start()
+
 
 @app.get("/")
 async def home():
@@ -165,6 +291,11 @@ async def home():
 @app.get("/api/telemetry")
 async def get_telemetry():
     return telemetry
+
+
+@app.get("/api/lidar")
+async def get_lidar():
+    return get_lidar_status()
 
 
 @app.get("/video/front.mjpg")
